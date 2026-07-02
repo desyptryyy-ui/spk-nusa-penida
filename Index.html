@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nusa Penida · Wisata Pintar</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+
+</head>
+<body>
+
+    <!-- ============================================================
+    HEADER
+    ============================================================ -->
+    <header class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-slate-200/50 dark:border-slate-700/50 sticky top-0 z-50 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <span class="text-2xl">🏝️</span>
+                <div>
+                    <h1 class="text-lg font-extrabold text-slate-800 dark:text-white tracking-tight">Nusa Penida</h1>
+                    <p class="text-[10px] font-medium text-slate-400 dark:text-slate-500 -mt-0.5">SPK · SAW + CBF</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================================
+    HERO - DI TENGAH
+    ============================================================ -->
+    <section class="hero-bg pt-24 pb-20 px-4 relative">
+        <div class="hero-wave"></div>
+        <div class="max-w-4xl mx-auto relative z-10 text-center">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-1.5 rounded-full text-white text-sm font-medium mb-4">
+                <i class="fas fa-compass text-yellow-300"></i>
+                <span>Rekomendasi Cerdas</span>
+            </div>
+
+            <!-- Judul -->
+            <h2 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white leading-[1.1]">
+                Temukan <span class="text-yellow-300">Destinasi</span><br />
+                Impian di Nusa Penida
+            </h2>
+
+            <!-- Deskripsi -->
+            <p class="text-blue-100 text-base md:text-lg mt-4 max-w-2xl mx-auto leading-relaxed">
+                Sistem pendukung keputusan berbasis SAW dan Content-Based Filtering
+                untuk membantu Anda memilih destinasi wisata terbaik.
+            </p>
+
+            <!-- Tombol -->
+            <div class="flex flex-wrap gap-3 mt-6 justify-center">
+                <button onclick="document.getElementById('sectionDestinasi').scrollIntoView({behavior:'smooth'})" class="bg-white text-blue-700 hover:bg-blue-50 px-7 py-3 rounded-2xl font-bold shadow-lg transition-all">
+                    <i class="fas fa-search mr-2"></i> Jelajahi
+                </button>
+                <button onclick="document.getElementById('sectionHasil').scrollIntoView({behavior:'smooth'})" class="bg-yellow-400 text-slate-800 hover:bg-yellow-300 px-7 py-3 rounded-2xl font-bold shadow-lg transition-all">
+                    <i class="fas fa-trophy mr-2"></i> Lihat Hasil
+                </button>
+            </div>
+
+            <!-- Statistik -->
+            <div class="grid grid-cols-3 gap-4 max-w-md mx-auto mt-10">
+                <div class="text-center text-white">
+                    <div class="text-2xl font-bold" id="statTotal">5</div>
+                    <div class="text-xs text-blue-200 font-medium">Destinasi</div>
+                </div>
+                <div class="text-center text-white">
+                    <div class="text-2xl font-bold">5</div>
+                    <div class="text-xs text-blue-200 font-medium">Kriteria</div>
+                </div>
+                <div class="text-center text-white">
+                    <div class="text-2xl font-bold">2</div>
+                    <div class="text-xs text-blue-200 font-medium">Metode</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    MAIN
+    ============================================================ -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+
+        <!-- SECTION: DESTINASI -->
+        <section id="sectionDestinasi" class="mb-10">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+                <div>
+                    <h3 class="text-xl font-extrabold text-slate-800 dark:text-white">
+                        <i class="fas fa-umbrella-beach text-blue-600 dark:text-blue-400 mr-2"></i>
+                        Destinasi Wisata
+                    </h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Klik Edit pada kartu untuk mengubah data</p>
+                </div>
+                <div class="flex gap-2">
+                    <button id="btnTambah" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-2xl text-sm font-semibold transition-all shadow-lg shadow-blue-200 dark:shadow-blue-900/30">
+                        <i class="fas fa-plus mr-1"></i> Tambah
+                    </button>
+                    <button id="btnResetDefault" class="border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 px-5 py-2.5 rounded-2xl text-sm font-semibold transition-all">
+                        <i class="fas fa-undo mr-1"></i> Reset
+                    </button>
+                </div>
+            </div>
+            <div id="cardGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+        </section>
+
+        <!-- SECTION: BOBOT -->
+        <section class="bg-white dark:bg-slate-800 rounded-3xl shadow-lg border border-slate-200/50 dark:border-slate-700/50 p-6 mb-8">
+            <h3 class="text-lg font-extrabold text-slate-800 dark:text-white mb-1">
+                <i class="fas fa-sliders-h text-blue-600 dark:text-blue-400 mr-2"></i>
+                Atur Bobot Kriteria
+            </h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">Sesuaikan bobot sesuai prioritas Anda</p>
+            <div id="weightContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+            <div class="mt-6 pt-5 border-t border-slate-200/50 dark:border-slate-700/50">
+                <div class="flex items-center justify-between text-sm mb-1.5">
+                    <span class="font-medium text-slate-700 dark:text-slate-300">Total Bobot</span>
+                    <span id="totalWeightLabel" class="font-bold text-slate-800 dark:text-white">0%</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-600 rounded-full overflow-hidden">
+                    <div id="weightBar" class="h-full rounded-full transition-all duration-500" style="width:0%; background:#ef4444;"></div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-3 mt-3">
+                    <span id="weightStatus" class="text-sm text-red-600 dark:text-red-400 font-medium">
+                        <i class="fas fa-exclamation-circle mr-1"></i> Total harus 100%
+                    </span>
+                    <button id="btnHitung" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-2.5 rounded-2xl text-sm font-semibold transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-blue-200 dark:shadow-blue-900/30" disabled>
+                        <i class="fas fa-calculator mr-2"></i> Hitung SAW
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: HASIL -->
+        <section id="sectionHasil" class="hidden opacity-0 translate-y-6 transition-all duration-700">
+
+            <!-- Matriks Keputusan -->
+            <div class="bg-white dark:bg-slate-800 rounded-3xl shadow-lg border border-slate-200/50 dark:border-slate-700/50 p-6 mb-6">
+                <h4 class="text-md font-extrabold text-slate-800 dark:text-white mb-3">
+                    <i class="fas fa-table text-blue-600 dark:text-blue-400 mr-2"></i>
+                    Matriks Keputusan
+                </h4>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="bg-slate-100 dark:bg-slate-700/50">
+                                <th class="py-2.5 px-4 text-left font-semibold text-slate-600 dark:text-slate-300">Kode</th>
+                                <th class="py-2.5 px-4 text-left font-semibold text-slate-600 dark:text-slate-300">Nama</th>
+                                <th class="py-2.5 px-4 text-center font-semibold text-slate-600 dark:text-slate-300">Keindahan</th>
+                                <th class="py-2.5 px-4 text-center font-semibold text-slate-600 dark:text-slate-300">Fasilitas</th>
+                                <th class="py-2.5 px-4 text-center font-semibold text-slate-600 dark:text-slate-300">Akses</th>
+                                <th class="py-2.5 px-4 text-center font-semibold text-slate-600 dark:text-slate-300">Keamanan</th>
+                                <th class="py-2.5 px-4 text-center font-semibold text-slate-600 dark:text-slate-300">Biaya</th>
+                            </tr>
+                        </thead>
+                        <tbody id="matrixBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Normalisasi -->
+            <div class="bg-white dark:bg-slate-800 rounded-3xl shadow-lg border border-slate-200/50 dark:border-slate-700/50 p-6 mb-6">
+                <h4 class="text-md font-extrabold text-slate-800 dark:text-white mb-3">
+                    <i class="fas fa-percent text-blue-600 dark:text-blue-400 mr-2"></i>
+                    Matriks Normalisasi
+                </h4>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="bg-slate-100 dark:bg-slate-700/50">
+                                <th class="py-2.5 px-4 text-left font-semibold text-slate-600 dark:text-slate-300">Kode</th>
+                                <th class="py-2.5 px-4 text-left font-semibold text-slate-600 dark:text-slate-300">Nama</th>
+                                <th class="py-2.5 px-4 text-center font-semibold text-slate-600 dark:text-slate-300">Keindahan</th>
+                                <th class="py-2.5 px-4 text-center font-semibold text-slate-600 dark:text-slate-300">Fasilitas</th>
+                                <th class="py-2.5 px-4 text-center font-semibold text-slate-600 dark:text-slate-300">Akses</th>
+                                <th class="py-2.5 px-4 text-center font-semibold text-slate-600 dark:text-slate-300">Keamanan</th>
+                                <th class="py-2.5 px-4 text-center font-semibold text-slate-600 dark:text-slate-300">Biaya</th>
+                            </tr>
+                        </thead>
+                        <tbody id="normalisasiBody"></tbody>
+                    </table>
+                </div>
+                <div class="flex gap-4 mt-3 text-xs">
+                    <span><span class="inline-block w-3 h-3 bg-emerald-100 dark:bg-emerald-900/50 rounded mr-1"></span> Nilai Tertinggi</span>
+                    <span><span class="inline-block w-3 h-3 bg-rose-100 dark:bg-rose-900/50 rounded mr-1"></span> Nilai Terendah</span>
+                </div>
+            </div>
+
+            <!-- Ranking -->
+            <div class="mb-6">
+                <h4 class="text-md font-extrabold text-slate-800 dark:text-white mb-4">
+                    <i class="fas fa-trophy text-yellow-500 mr-2"></i>
+                    Hasil Perangkingan
+                </h4>
+                <div id="rankingContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+            </div>
+
+            <!-- Grafik -->
+            <div class="bg-white dark:bg-slate-800 rounded-3xl shadow-lg border border-slate-200/50 dark:border-slate-700/50 p-6 mb-6">
+                <h4 class="text-md font-extrabold text-slate-800 dark:text-white mb-3">
+                    <i class="fas fa-chart-bar text-blue-600 dark:text-blue-400 mr-2"></i>
+                    Visualisasi
+                </h4>
+                <div class="h-72">
+                    <canvas id="chartCanvas"></canvas>
+                </div>
+            </div>
+
+            <!-- Kesimpulan -->
+            <div class="bg-gradient-to-r from-blue-50 to-cyan-50 dark:from-blue-950/30 dark:to-cyan-950/30 rounded-3xl shadow-lg border border-blue-200/50 dark:border-blue-800/50 p-6 mb-6">
+                <h4 class="text-md font-extrabold text-slate-800 dark:text-white mb-3">
+                    <i class="fas fa-medal text-yellow-500 mr-2"></i>
+                    Rekomendasi Terbaik
+                </h4>
+                <div id="conclusionContainer"></div>
+            </div>
+
+            <!-- CBF -->
+            <div class="bg-white dark:bg-slate-800 rounded-3xl shadow-lg border border-slate-200/50 dark:border-slate-700/50 p-6 mb-6">
+                <h4 class="text-md font-extrabold text-slate-800 dark:text-white mb-2">
+                    <i class="fas fa-sliders-h text-purple-600 dark:text-purple-400 mr-2"></i>
+                    Rekomendasi Content-Based Filtering
+                </h4>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">
+                    Pilih preferensi aktivitas Anda untuk mendapatkan rekomendasi destinasi
+                </p>
+                <div class="flex flex-wrap gap-2 mb-5">
+                    <button class="cbf-btn px-4 py-2 rounded-2xl text-sm font-semibold transition-all bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-blue-500 hover:text-white hover:shadow-lg" data-pref="pantai">🏖️ Pantai</button>
+                    <button class="cbf-btn px-4 py-2 rounded-2xl text-sm font-semibold transition-all bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-blue-500 hover:text-white hover:shadow-lg" data-pref="tebing">🧗 Tebing</button>
+                    <button class="cbf-btn px-4 py-2 rounded-2xl text-sm font-semibold transition-all bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-blue-500 hover:text-white hover:shadow-lg" data-pref="kolam">🏊 Kolam Alami</button>
+                    <button class="cbf-btn px-4 py-2 rounded-2xl text-sm font-semibold transition-all bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-blue-500 hover:text-white hover:shadow-lg" data-pref="snorkeling">🤿 Snorkeling</button>
+                    <button class="cbf-btn px-4 py-2 rounded-2xl text-sm font-semibold transition-all bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-blue-500 hover:text-white hover:shadow-lg" data-pref="pemandangan">🌅 Pemandangan</button>
+                    <button class="cbf-btn px-4 py-2 rounded-2xl text-sm font-semibold transition-all bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-blue-500 hover:text-white hover:shadow-lg" data-pref="all">✨ Semua</button>
+                </div>
+                <div id="cbfResults" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="text-center text-slate-400 dark:text-slate-500 py-8 col-span-3">
+                        <i class="fas fa-hand-pointer text-3xl mb-2 block"></i>
+                        Pilih preferensi di atas untuk melihat rekomendasi
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detail -->
+            <div class="bg-white dark:bg-slate-800 rounded-3xl shadow-lg border border-slate-200/50 dark:border-slate-700/50 p-6 mb-6">
+                <button id="btnAccordion" class="w-full flex justify-between items-center text-left">
+                    <h4 class="text-md font-extrabold text-slate-800 dark:text-white">
+                        <i class="fas fa-code text-blue-600 dark:text-blue-400 mr-2"></i>
+                        Detail Perhitungan
+                    </h4>
+                    <i id="accordionIcon" class="fas fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+                </button>
+                <div id="accordionBody" class="max-h-0 overflow-hidden transition-all duration-500 border-t border-transparent">
+                    <div class="pt-4" id="detailContainer"></div>
+                </div>
+            </div>
+
+            <!-- Aksi -->
+            <div class="flex flex-wrap gap-3 no-print">
+                <button id="btnExport" class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-2.5 rounded-2xl text-sm font-semibold transition-all shadow-lg shadow-purple-200 dark:shadow-purple-900/30">
+                    <i class="fas fa-file-csv mr-1"></i> CSV
+                </button>
+                <button id="btnPrint" class="border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 px-6 py-2.5 rounded-2xl text-sm font-semibold transition-all">
+                    <i class="fas fa-print mr-1"></i> Cetak
+                </button>
+                <button id="btnResetAll" class="bg-red-600 hover:bg-red-700 text-white px-6 py-2.5 rounded-2xl text-sm font-semibold transition-all shadow-lg shadow-red-200 dark:shadow-red-900/30">
+                    <i class="fas fa-trash mr-1"></i> Reset Semua
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white dark:bg-slate-800 border-t border-slate-200/50 dark:border-slate-700/50 py-6 text-center text-sm text-slate-500 dark:text-slate-400 no-print">
+        <div class="max-w-7xl mx-auto px-4">
+            <p>
+                <i class="fas fa-code mr-1"></i> Dibangun dengan
+                <span class="font-semibold text-blue-600 dark:text-blue-400">HTML</span>,
+                <span class="font-semibold text-blue-600 dark:text-blue-400">Tailwind</span>,
+                <span class="font-semibold text-blue-600 dark:text-blue-400">JavaScript</span>
+                & <i class="fas fa-heart text-red-400 mx-1"></i>
+            </p>
+            <p class="text-xs mt-1">© 2026 SPK Destinasi Wisata Nusa Penida · SAW + Content-Based Filtering</p>
+        </div>
+    </footer>
+
+    <!-- LOADING -->
+    <div id="loadingOverlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[999] flex items-center justify-center hidden">
+        <div class="bg-white dark:bg-slate-800 rounded-3xl p-8 text-center max-w-sm shadow-2xl">
+            <div class="text-5xl mb-4 animate-bounce">🏝️</div>
+            <div class="w-14 h-14 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+            <h3 class="text-lg font-bold text-slate-800 dark:text-white">Memproses...</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Menghitung dengan metode SAW</p>
+        </div>
+    </div>
+
+    <!-- MODAL EDIT DESTINASI -->
+    <div id="editModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[990] flex items-center justify-center hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white dark:bg-slate-800 border border-slate-200/50 dark:border-slate-700/50 rounded-3xl p-6 w-full max-w-lg shadow-2xl mx-4 transform scale-95 transition-transform duration-300">
+            <!-- Header -->
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-700/50 mb-5">
+                <h3 class="text-lg font-bold text-slate-800 dark:text-white">Edit Destinasi Wisata</h3>
+                <button type="button" id="btnEditClose" class="text-slate-400 hover:text-slate-600 dark:hover:text-white transition-all">
+                    <i class="fas fa-times text-lg"></i>
+                </button>
+            </div>
+            
+            <!-- Form -->
+            <form id="editForm" class="space-y-4">
+                <input type="hidden" id="editIndex" />
+                
+                <!-- Nama Destinasi -->
+                <div>
+                    <label for="editName" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">Nama Destinasi</label>
+                    <input type="text" id="editName" required class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all font-medium" />
+                </div>
+                
+                <!-- Grid C1 - C4 -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label for="editC1" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">
+                            <i class="fas fa-mountain mr-1 text-blue-500"></i> Keindahan (1-10)
+                        </label>
+                        <input type="number" id="editC1" min="1" max="10" step="any" required class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all font-semibold" />
+                    </div>
+                    <div>
+                        <label for="editC2" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">
+                            <i class="fas fa-utensils mr-1 text-blue-500"></i> Fasilitas (1-10)
+                        </label>
+                        <input type="number" id="editC2" min="1" max="10" step="any" required class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all font-semibold" />
+                    </div>
+                    <div>
+                        <label for="editC3" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">
+                            <i class="fas fa-road mr-1 text-blue-500"></i> Aksesibilitas (1-10)
+                        </label>
+                        <input type="number" id="editC3" min="1" max="10" step="any" required class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all font-semibold" />
+                    </div>
+                    <div>
+                        <label for="editC4" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">
+                            <i class="fas fa-shield-alt mr-1 text-blue-500"></i> Keamanan (1-10)
+                        </label>
+                        <input type="number" id="editC4" min="1" max="10" step="any" required class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all font-semibold" />
+                    </div>
+                </div>
+                
+                <!-- Biaya Masuk (Rp) -->
+                <div>
+                    <label for="editC5" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">
+                        <i class="fas fa-wallet mr-1 text-blue-500"></i> Biaya Masuk (Rp)
+                    </label>
+                    <input type="number" id="editC5" min="0" required class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all font-semibold" />
+                </div>
+                
+                <!-- Actions -->
+                <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-100 dark:border-slate-700/50 mt-6">
+                    <button type="button" id="btnEditCancel" class="px-5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 text-slate-650 dark:text-slate-300 font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition-all text-sm">Batal</button>
+                    <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-2xl text-sm font-semibold transition-all shadow-lg shadow-blue-200 dark:shadow-blue-900/30">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toastContainer" class="fixed bottom-6 right-6 z-[999] space-y-2 pointer-events-none"></div>
+
+    <!-- SCRIPT -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>
